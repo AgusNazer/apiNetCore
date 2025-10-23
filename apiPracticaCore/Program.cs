@@ -1,8 +1,14 @@
 using apiPracticaCore.Models;
 using Microsoft.EntityFrameworkCore;
 using apiPracticaCore.Servicios;
+using DotNetEnv;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Cargar variables del .env
+Env.Load();
+// Obtener la cadena de conexión
+var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION");
 
 // Add services to the container.
 
@@ -15,10 +21,8 @@ builder.Services.AddSwaggerGen();
 
 // Configuración de la base de datos
 builder.Services.AddDbContext<EmpleadosContext>(options =>
-    options.UseSqlServer(
-       builder.Configuration.GetConnectionString("conexion")
-    )
-);
+    options.UseSqlServer(connectionString));
+
 
 var app = builder.Build();
 

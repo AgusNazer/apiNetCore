@@ -18,3 +18,4 @@ builder.Services.AddDbContext<EmpleadosContext>(options =>
       builder.Services.AddControllers();
 
 7- crear el codigo de los servicios. 
+8- O antes, configurar las variables de entorno.
