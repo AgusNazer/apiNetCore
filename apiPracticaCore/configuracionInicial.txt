@@ -1,0 +1,20 @@
+﻿1- crear projecto .net Core web api
+2- Mapear tablas de base de datos a mano cerando la clase correspondiente, o :
+2- Instalar Entity framework y utilizarl para mapear automaticamente la DB.Instalar sql server paquete y demas paquetes.
+3- Crear la cadena de conexion a la DB, configurar el appsettings.json. 
+4- correr comando: Scaffold-DbContext "Data Source=localhost\SQLEXPRESS;Initial Catalog=EmpleadosNetCore;Integrated 
+Security=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Context EmpleadosContext -Force
+(Se crea automaticamente las clases correspondientes a las tablas de la DB, y tambien la clase Context con la configuracion de nuestra DB)
+5- crear estructura faltante del projectos. Carpeta Servicios, con la Interfaz Servicio IEmpleadosService, y EmpleadosService.Extender con ":" las interfaces.
+6-Crear los servicios en el Program.cs, importar los servicios: (using apiPracticaCore.Servicios;)
+   // Configuración de la base de datos
+builder.Services.AddDbContext<EmpleadosContext>(options =>
+    options.UseSqlServer(
+       builder.Configuration.GetConnectionString("conexion")
+    )
+);
+ crear los builders:
+      builder.Services.AddScoped<IEmpleadosService, EmpleadosService>();
+      builder.Services.AddControllers();
+
+7- crear el codigo de los servicios. 
